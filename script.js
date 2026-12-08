@@ -8,15 +8,10 @@ let secondTurn = document.getElementById("secondTurn");
 score1.style.color = "red"
 score2.style.color = "green"
 
-let nextAnimation = document.getAnimations("nextRound");
-console.log(nextAnimation);
 let count1 = 0
 let count2 = 0
-// for(let pp = 0 ; pp < Line.length ; pp++ ){
-//     Line[pp].style.display = "block"
-//     Line[pp].style.backgroundColor = "red"
-//     Line[pp].style.boxShadow = "0px 0px 10px red"
-// }
+
+
 
 
 let winingArray = [
@@ -32,24 +27,54 @@ let winingArray = [
 
 
 
-
 firstTurn.style.backgroundColor = "red";
 firstTurn.style.color = "white";
 firstTurn.style.boxShadow = "0px 0px 10px black";
 
 
-
 let prev = true
+
+
+firstTurn.addEventListener("click" , chooseTurn );
+secondTurn.addEventListener("click" , clickTurn);
+
+function chooseTurn(){
+      firstTurn.style.backgroundColor = "red"
+      firstTurn.style.color = "white"
+      firstTurn.style.boxShadow = "0px 0px 10px black";
+      prev = true
+      secondTurn.style.backgroundColor = "rgb(201, 200, 199)"
+      secondTurn.style.color = "black"
+      secondTurn.style.boxShadow = "0px 0px 0px black"
+}
+
+function clickTurn(){
+    secondTurn.style.backgroundColor = "green"
+    secondTurn.style.color = "white"
+    secondTurn.style.boxShadow = "0px 0px 10px black"
+    firstTurn.style.backgroundColor = "rgb(201, 200, 199)"
+    firstTurn.style.color = "black";
+    firstTurn.style.boxShadow = "0px 0px 0px black";
+      prev = false
+      
+}
+
 
 //  Method -1 
 
 for (let i = 0; i < btn.length; i++) {
-    btn[i].addEventListener("click", function () {
+    btn[i].addEventListener("click", clickedBtn)
+    
 
+    function clickedBtn(){
+
+        firstTurn.removeEventListener("click" , chooseTurn)
+        secondTurn.removeEventListener("click" , clickTurn)
         if (btn[i].innerHTML !== "") {
             return
         }
-
+        
+         
         if (prev == true) {
             btn[i].style.color = "red"
             btn[i].innerHTML = "X"
@@ -76,9 +101,10 @@ for (let i = 0; i < btn.length; i++) {
 
         }
 
+
         for (let check = 0; check < winingArray.length; check++) {
             let condition = winingArray[check];
-            console.log(condition);
+            // console.log(condition);
             let firstBox = condition[0];
             let secondBox = condition[1];
             let thirdBox = condition[2];
@@ -91,6 +117,15 @@ for (let i = 0; i < btn.length; i++) {
                 Line[check].style.display = "block"
                 count1++
                 score1.innerHTML= count1
+                firstTurn.addEventListener("click" , chooseTurn)
+                secondTurn.addEventListener("click" , clickTurn)
+                for(let newGame = 0 ; newGame < btn.length ; newGame++ ){
+                    console.log(newGame);
+                    btn[newGame].addEventListener("",clickedBtn);
+                    btn[newGame].innerHTML=""
+                    
+                }
+               
 
             }else if(btn[firstBox].innerHTML=="O" && btn[secondBox].innerHTML=="O" && btn[thirdBox].innerHTML=="O"){
                 Line[check].style.backgroundColor = "green"
@@ -98,10 +133,20 @@ for (let i = 0; i < btn.length; i++) {
                 Line[check].style.display = "block"
                 count2++
                 score2.innerHTML= count2
+                firstTurn.addEventListener("click" , chooseTurn)
+                secondTurn.addEventListener("click" , clickTurn)
+                for(let newGame = 0 ; newGame < btn.length ; newGame++ ){
+                    btn[newGame].addEventListener("",clickedBtn);
+                    btn[newGame].innerHTML=""
+                }
+               
 
             };
+
+
+
         }
-    })
+    }
 
 }
 

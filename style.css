@@ -80,7 +80,7 @@ body{
     display: none;
     animation-name: winningLine;
     animation-iteration-count: 1;
-    animation-duration: 10s;
+    animation-duration: 2s;
     /* animation-delay: 0.5s; */
 
 }
@@ -127,7 +127,7 @@ body{
     width: 37px;
     animation-name: winningLineD;
     animation-iteration-count: 1;
-    animation-duration: 10s;
+    animation-duration: 2s;
     
 }
 
@@ -137,7 +137,7 @@ body{
     width: 38px;
     animation-name: winningLineD;
     animation-iteration-count: 1;
-    animation-duration: 10s;
+    animation-duration: 2s;
 }
 
 @keyframes winningLineD{
@@ -149,3 +149,22 @@ body{
     transform: scaleX(9);
 }
 }
+/* 
+#newGame{
+    margin: auto;
+    height: 550px;
+    width: 400px;
+    background-color: pink;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-image: linear-gradient(white , white, pink );
+   
+}
+
+#newGame > span{
+    display: block;
+    font-size: x-large;
+} */
