@@ -4,7 +4,7 @@ A simple and interactive **Tic-Tac-Toe (X-O) Game** built using HTML, CSS, and J
 
 ## 🚀 Live Demo
 
-🔗 [Play Tic-Tac-Toe](#)
+🔗 [Play Tic-Tac-Toe](https://tic-tac-toe-game-xi-lovat.vercel.app/)
 
 ## 📸 Preview
 
