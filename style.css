@@ -168,3 +168,46 @@ body{
     display: block;
     font-size: x-large;
 } */
+
+
+
+@media screen and (max-width:370px){
+    
+#turn{
+    
+    height: 50px;
+    width: 340px;
+    border: 1px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: gray;
+    gap: 25px;
+    padding: 2px 2px;
+
+}
+
+#firstTurn , #secondTurn{
+    padding: 0px 08px;
+    height: 30px;
+    width: 130px;
+    border: 1px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(201, 200, 199);
+    font-size: medium;
+}
+
+#score{
+    border: 1px solid ;
+    height: 40px;
+    width: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: medium;
+}
+}
