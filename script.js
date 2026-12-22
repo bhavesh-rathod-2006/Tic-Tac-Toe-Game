@@ -62,6 +62,7 @@ function clickTurn(){
 
 //  Method -1 
 
+
 for (let i = 0; i < btn.length; i++) {
     btn[i].addEventListener("click", clickedBtn)
     
@@ -115,6 +116,9 @@ for (let i = 0; i < btn.length; i++) {
                 Line[check].style.backgroundColor = "red"
                 Line[check].style.boxShadow = "0px 0px 10px red"
                 Line[check].style.display = "block"
+                setTimeout(()=>{
+                    Line[check].style.display = "none"
+                },1000)
                 count1++
                 score1.innerHTML= count1
                 firstTurn.addEventListener("click" , chooseTurn)
@@ -125,12 +129,16 @@ for (let i = 0; i < btn.length; i++) {
                     btn[newGame].innerHTML=""
                     
                 }
+        
                
 
             }else if(btn[firstBox].innerHTML=="O" && btn[secondBox].innerHTML=="O" && btn[thirdBox].innerHTML=="O"){
                 Line[check].style.backgroundColor = "green"
                 Line[check].style.boxShadow = "0px 0px 10px green"
                 Line[check].style.display = "block"
+                setTimeout(()=>{
+                    Line[check].style.display = "none"
+                },1000)
                 count2++
                 score2.innerHTML= count2
                 firstTurn.addEventListener("click" , chooseTurn)
@@ -146,9 +154,20 @@ for (let i = 0; i < btn.length; i++) {
 
 
         }
+
+        if(btn[0].innerHTML != "" && btn[1].innerHTML != "" && btn[2].innerHTML != "" && btn[3].innerHTML != "" && btn[4].innerHTML != "" && btn[5].innerHTML != "" && btn[6].innerHTML != "" && btn[7].innerHTML != "" && btn[8].innerHTML != ""  ){
+            firstTurn.addEventListener("click" , chooseTurn)
+                secondTurn.addEventListener("click" , clickTurn)
+                for(let newGame = 0 ; newGame < btn.length ; newGame++ ){
+                    btn[newGame].addEventListener("",clickedBtn);
+                    btn[newGame].innerHTML=""
+                }
+        }
     }
 
 }
+
+
 
 
 //  Method -2
