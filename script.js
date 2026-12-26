@@ -118,15 +118,18 @@ for (let i = 0; i < btn.length; i++) {
                 Line[check].style.display = "block"
                 setTimeout(()=>{
                     Line[check].style.display = "none"
-                },1000)
+                },2000)
                 count1++
                 score1.innerHTML= count1
                 firstTurn.addEventListener("click" , chooseTurn)
                 secondTurn.addEventListener("click" , clickTurn)
                 for(let newGame = 0 ; newGame < btn.length ; newGame++ ){
                     console.log(newGame);
-                    btn[newGame].addEventListener("",clickedBtn);
-                    btn[newGame].innerHTML=""
+                    setTimeout(()=>{
+                        btn[newGame].addEventListener("",clickedBtn);
+                        btn[newGame].innerHTML=""
+                    },2000)
+                    
                     
                 }
         
@@ -138,14 +141,17 @@ for (let i = 0; i < btn.length; i++) {
                 Line[check].style.display = "block"
                 setTimeout(()=>{
                     Line[check].style.display = "none"
-                },1000)
+                },2000)
                 count2++
                 score2.innerHTML= count2
                 firstTurn.addEventListener("click" , chooseTurn)
                 secondTurn.addEventListener("click" , clickTurn)
                 for(let newGame = 0 ; newGame < btn.length ; newGame++ ){
+                    setTimeout(()=>{
                     btn[newGame].addEventListener("",clickedBtn);
                     btn[newGame].innerHTML=""
+                    },2000)
+                    
                 }
                
 
